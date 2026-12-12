@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="TapDeck.Tests/TapDeck.Tests.csproj" />
+  <Project Path="TapDeck/TapDeck.csproj" />
+</Solution>
