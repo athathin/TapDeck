@@ -128,6 +128,7 @@ internal sealed class App : Application
         TrayMenu.Style(menu);
         menu.Items.Add(TrayMenu.Item("Open TapDeck", TrayMenu.OpenGlyph, (_, _) => ShowWindow()));
         menu.Items.Add(TrayMenu.Item("Pair a phone…", TrayMenu.PhoneGlyph, (_, _) => { ShowWindow(); _window?.OpenPairing(); }));
+        menu.Items.Add(TrayMenu.Item("Settings…", "\uE713", (_, _) => { ShowWindow(); _window?.ShowSettings(); }));
         menu.Items.Add(TrayMenu.Separator());
         menu.Items.Add(TrayMenu.Item("Exit", TrayMenu.ExitGlyph, (_, _) => Quit()));
         TrayMenu.Fit(menu);
@@ -174,7 +175,7 @@ internal sealed class App : Application
         try
         {
             var handle = new System.Windows.Interop.WindowInteropHelper(window).Handle;
-            var on = 1;
+            var on = DeckUpdates.Theme.TitleBarDark;
             DwmSetWindowAttribute(handle, 20, ref on, sizeof(int));   // DWMWA_USE_IMMERSIVE_DARK_MODE
         }
         catch { }

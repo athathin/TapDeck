@@ -10,12 +10,12 @@ namespace TapDeck;
 /// </summary>
 internal static class TrayMenu
 {
-    private static readonly Color Panel = Color.FromArgb(0x1D, 0x1F, 0x28);
-    private static readonly Color Hover = Color.FromArgb(0x30, 0x34, 0x4A);
-    private static readonly Color Line = Color.FromArgb(0x35, 0x39, 0x48);
-    private static readonly Color Text = Color.FromArgb(0xF2, 0xF2, 0xF7);
-    private static readonly Color Muted = Color.FromArgb(0x9A, 0x9D, 0xB0);
-    private static readonly Color Accent = Color.FromArgb(0x7C, 0x5C, 0xFF);
+    private static readonly Color Panel = DeckUpdates.Theme.Map(Color.FromArgb(0x1D, 0x1F, 0x28));
+    private static readonly Color Hover = DeckUpdates.Theme.Map(Color.FromArgb(0x30, 0x34, 0x4A));
+    private static readonly Color Line = DeckUpdates.Theme.Map(Color.FromArgb(0x35, 0x39, 0x48));
+    private static readonly Color Text = DeckUpdates.Theme.Map(Color.FromArgb(0xF2, 0xF2, 0xF7));
+    private static readonly Color Muted = DeckUpdates.Theme.Map(Color.FromArgb(0x9A, 0x9D, 0xB0));
+    private static readonly Color Accent = DeckUpdates.Theme.Map(Color.FromArgb(0x7C, 0x5C, 0xFF));
 
     public const string OpenGlyph = "\uE8A7", PhoneGlyph = "\uE8EA", ExitGlyph = "\uE7E8";
 

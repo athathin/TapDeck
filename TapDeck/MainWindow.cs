@@ -29,7 +29,6 @@ internal sealed class MainWindow : Window
 
     private readonly UniformGrid _grid = new() { HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
     private readonly WrapPanel _tabs = new() { HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 0, 0, 14) };
-    private const string PageFormat = "TapDeck.Page";
     private readonly StackPanel _editor = new();
     private readonly StackPanel _phones = new();
     private readonly TextBlock _columnsText = new() { Width = 28, TextAlignment = TextAlignment.Center, VerticalAlignment = VerticalAlignment.Center, FontSize = 14 };
@@ -237,17 +236,11 @@ internal sealed class MainWindow : Window
     {
         var bar = new DockPanel { Margin = new Thickness(24, 8, 24, 10) };
 
-        var startup = new CheckBox { Content = "Start with Windows", IsChecked = App.StartsWithWindows, VerticalAlignment = VerticalAlignment.Center, Style = (Style)Application.Current.Resources["Switch"] };
-        startup.Checked += (_, _) => App.StartsWithWindows = true;
-        startup.Unchecked += (_, _) => App.StartsWithWindows = false;
-        DockPanel.SetDock(startup, Dock.Right);
-        bar.Children.Add(startup);
-
-        var updates = new Button { Content = "Updates", Margin = new Thickness(0, 0, 18, 0), VerticalAlignment = VerticalAlignment.Center };
-        AutomationName(updates, "Updates");
-        updates.Click += (_, _) => DeckUpdates.UpdatesPanel.ShowWindow(this);
-        DockPanel.SetDock(updates, Dock.Right);
-        bar.Children.Add(updates);
+        var settings = new Button { Content = "Settings", VerticalAlignment = VerticalAlignment.Center };
+        AutomationName(settings, "Settings");
+        settings.Click += (_, _) => ShowSettings();
+        DockPanel.SetDock(settings, Dock.Right);
+        bar.Children.Add(settings);
 
         DockPanel.SetDock(_toast, Dock.Right);
         bar.Children.Add(_toast);
@@ -255,6 +248,13 @@ internal sealed class MainWindow : Window
 
         return new Border { Background = R("Panel"), BorderBrush = R("Line"), BorderThickness = new Thickness(0, 1, 0, 0), Child = bar };
     }
+
+    /// <summary>The settings window (the same in every Deck app): General, then Appearance, System and Support.</summary>
+    public void ShowSettings() => DeckUpdates.SettingsKit.Show(this, null,
+        new DeckUpdates.SettingsSection("General", "\uE713", () => DeckUpdates.SettingsKit.Stack(
+            DeckUpdates.SettingsKit.Heading("Starting TapDeck", first: true),
+            DeckUpdates.SettingsKit.Switch("Launch TapDeck when Windows starts", "It waits in the system tray, ready for the phone.",
+                App.StartsWithWindows, v => App.StartsWithWindows = v))));
 
     private void UpdateStatus()
     {
