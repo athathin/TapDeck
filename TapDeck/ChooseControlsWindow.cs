@@ -26,7 +26,7 @@ internal sealed class ChooseControlsWindow : Window
         WindowStartupLocation = WindowStartupLocation.CenterOwner;
         Background = (Brush)Application.Current.Resources["Bg"];
         FontFamily = new FontFamily("Segoe UI");
-        Icon = new BitmapImage(new Uri("pack://application:,,,/Assets/icon.ico"));
+        Icon = BitmapFrame.Create(new Uri("pack://application:,,,/Assets/icon.ico"));
         App.DarkTitleBar(this);
         var muted = (Brush)Application.Current.Resources["Muted"];
 

@@ -125,10 +125,12 @@ internal sealed class App : Application
     {
         var iconStream = GetResourceStream(new Uri("pack://application:,,,/Assets/icon.ico"))!.Stream;
         var menu = new Forms.ContextMenuStrip();
-        menu.Items.Add("Open TapDeck", null, (_, _) => ShowWindow());
-        menu.Items.Add("Pair a phone…", null, (_, _) => { ShowWindow(); _window?.OpenPairing(); });
-        menu.Items.Add(new Forms.ToolStripSeparator());
-        menu.Items.Add("Exit", null, (_, _) => Quit());
+        TrayMenu.Style(menu);
+        menu.Items.Add(TrayMenu.Item("Open TapDeck", TrayMenu.OpenGlyph, (_, _) => ShowWindow()));
+        menu.Items.Add(TrayMenu.Item("Pair a phone…", TrayMenu.PhoneGlyph, (_, _) => { ShowWindow(); _window?.OpenPairing(); }));
+        menu.Items.Add(TrayMenu.Separator());
+        menu.Items.Add(TrayMenu.Item("Exit", TrayMenu.ExitGlyph, (_, _) => Quit()));
+        TrayMenu.Fit(menu);
 
         _tray = new Forms.NotifyIcon
         {

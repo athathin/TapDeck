@@ -64,7 +64,7 @@ internal sealed class MainWindow : Window
         Foreground = R("Text");
         FontFamily = new FontFamily("Segoe UI");
         UseLayoutRounding = true;
-        Icon = new BitmapImage(new Uri("pack://application:,,,/Assets/icon.ico"));
+        Icon = BitmapFrame.Create(new Uri("pack://application:,,,/Assets/icon.ico"));
         App.DarkTitleBar(this);
 
         var root = new Grid();

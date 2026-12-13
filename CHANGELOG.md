@@ -3,6 +3,14 @@
 What changed in each version of TapDeck. The newest version is always on the
 [releases page](https://github.com/athathin/TapDeck/releases/latest), and TapDeck installs it by itself (Settings › Updates).
 
+## 0.1.2 (13 Dec 2026)
+
+Updates:
+- The tray icon's right-click menu now has TapDeck's own dark look, with an icon for each item and rounded corners.
+
+Bug fixes:
+- TapDeck's icon on the taskbar is now as big as the other apps' icons (it used to be smaller).
+
 ## 0.1.1 (13 Dec 2026)
 
 Bug fixes:
