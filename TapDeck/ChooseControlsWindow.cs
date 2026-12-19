@@ -27,7 +27,7 @@ internal sealed class ChooseControlsWindow : Window
         Background = (Brush)Application.Current.Resources["Bg"];
         FontFamily = new FontFamily("Segoe UI");
         Icon = BitmapFrame.Create(new Uri("pack://application:,,,/Assets/icon.ico"));
-        App.DarkTitleBar(this);
+        App.TitleBar(this);
         var muted = (Brush)Application.Current.Resources["Muted"];
 
         var root = new DockPanel { Margin = new Thickness(24, 20, 24, 18) };

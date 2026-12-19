@@ -3,6 +3,15 @@
 What changed in each version of TapDeck. The newest version is always on the
 [releases page](https://github.com/athathin/TapDeck/releases/latest), and TapDeck installs it by itself (Settings › System).
 
+## 0.2.1 (19 Dec 2026)
+
+Changed:
+- The theme changes at once: picking Dark, Light or Follow Windows in Settings › Appearance repaints every open window, the
+  title bars and the tray menu straight away, with no restart. Follow Windows also follows Windows while TapDeck runs.
+
+Bug fixes:
+- In the light theme the chosen colour on the phone had no ring around it (the ring was white on the light panel).
+
 ## 0.2.0 (13 Dec 2026)
 
 New:

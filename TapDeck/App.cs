@@ -169,20 +169,8 @@ internal sealed class App : Application
         Shutdown();
     }
 
-    /// <summary>Gives a window Windows' dark title bar (to match TapDeck's dark look).</summary>
-    public static void DarkTitleBar(Window window) => window.SourceInitialized += (_, _) =>
-    {
-        try
-        {
-            var handle = new System.Windows.Interop.WindowInteropHelper(window).Handle;
-            var on = DeckUpdates.Theme.TitleBarDark;
-            DwmSetWindowAttribute(handle, 20, ref on, sizeof(int));   // DWMWA_USE_IMMERSIVE_DARK_MODE
-        }
-        catch { }
-    };
-
-    [System.Runtime.InteropServices.DllImport("dwmapi.dll")]
-    private static extern int DwmSetWindowAttribute(IntPtr window, int attribute, ref int value, int size);
+    /// <summary>Gives a window the title bar of TapDeck's look (dark or light; it follows when the look changes).</summary>
+    public static void TitleBar(Window window) => window.SourceInitialized += (_, _) => DeckUpdates.Theme.TitleBar(window);
 
     // ---------- start with Windows ----------
 

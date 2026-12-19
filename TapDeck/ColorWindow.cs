@@ -39,7 +39,7 @@ internal sealed class ColorWindow : Window
         Background = (Brush)Application.Current.Resources["Bg"];
         FontFamily = new FontFamily("Segoe UI");
         Icon = BitmapFrame.Create(new Uri("pack://application:,,,/Assets/icon.ico"));
-        App.DarkTitleBar(this);
+        App.TitleBar(this);
 
         if (Parse(start) is { } c) (_hue, _sat, _val) = ToHsv(c);
         else (_hue, _sat, _val) = (262, 0.64, 1); // TapDeck's purple

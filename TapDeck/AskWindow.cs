@@ -22,7 +22,7 @@ internal sealed class AskWindow : Window
         Background = (Brush)Application.Current.Resources["Bg"];
         FontFamily = new FontFamily("Segoe UI");
         Icon = BitmapFrame.Create(new Uri("pack://application:,,,/Assets/icon.ico"));
-        App.DarkTitleBar(this);
+        App.TitleBar(this);
 
         var panel = new StackPanel { Margin = new Thickness(24, 22, 24, 20) };
         panel.Children.Add(new TextBlock { Text = message, TextWrapping = TextWrapping.Wrap, FontSize = 14, LineHeight = 20 });

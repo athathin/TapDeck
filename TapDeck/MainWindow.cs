@@ -64,7 +64,7 @@ internal sealed class MainWindow : Window
         FontFamily = new FontFamily("Segoe UI");
         UseLayoutRounding = true;
         Icon = BitmapFrame.Create(new Uri("pack://application:,,,/Assets/icon.ico"));
-        App.DarkTitleBar(this);
+        App.TitleBar(this);
 
         var root = new Grid();
         root.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
@@ -129,6 +129,9 @@ internal sealed class MainWindow : Window
         _toastTimer.Tick += (_, _) => { _toast.Text = ""; _toastTimer.Stop(); };
 
         DeckStore.Changed += OnDeckChanged;
+        // a new look: the rest has been swapped already; the tiles' own colours are mixed with the card's again, and the
+        // editor is built again (its colour circles are the phone's colours, which no look changes)
+        DeckUpdates.Theme.Changed += () => { Commit(); BuildGrid(); BuildEditor(); };
         Devices.Changed += OnDevicesChanged;
         if (App.Server is { } server) server.Pressed += OnPressed;
 
@@ -394,7 +397,7 @@ internal sealed class MainWindow : Window
             var menu = new ContextMenu();
             var tryIt = new MenuItem { Header = "Try it on this PC" };
             tryIt.Click += (_, _) => TryButton(button.Id);
-            var remove = new MenuItem { Header = new TextBlock { Text = "Remove", Foreground = new SolidColorBrush(Color.FromRgb(0xFF, 0x8A, 0x8E)) } };
+            var remove = new MenuItem { Header = new TextBlock { Text = "Remove", Foreground = DeckUpdates.Theme.Brush("#FF8A8E") } };
             remove.Click += (_, _) => RemoveButton(button.Id);
             if (CanTry(button)) menu.Items.Add(tryIt);
             var duplicate = new MenuItem { Header = "Duplicate" };
@@ -1117,7 +1120,7 @@ internal sealed class MainWindow : Window
             {
                 Width = 24, Height = 24, CornerRadius = new CornerRadius(12), Cursor = Cursors.Hand, HorizontalAlignment = HorizontalAlignment.Center,
                 Background = ColorWindow.Parse(hex) is { } c ? new SolidColorBrush(c) : R("Card"),
-                BorderBrush = chosen ? Brushes.White : R("Line"),
+                BorderBrush = chosen ? R("Text") : R("Line"),
                 BorderThickness = new Thickness(chosen ? 2.5 : 1),
                 ToolTip = name
             };
@@ -1470,7 +1473,7 @@ internal sealed class MainWindow : Window
             }
             if (deck.Pages.Count > 1)
             {
-                var delete = new MenuItem { Header = new TextBlock { Text = "Delete page", Foreground = new SolidColorBrush(Color.FromRgb(0xFF, 0x8A, 0x8E)) } };
+                var delete = new MenuItem { Header = new TextBlock { Text = "Delete page", Foreground = DeckUpdates.Theme.Brush("#FF8A8E") } };
                 delete.Click += (_, _) => DeletePage(page.Id);
                 menu.Items.Add(delete);
             }
