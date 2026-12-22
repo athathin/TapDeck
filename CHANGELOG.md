@@ -3,6 +3,12 @@
 What changed in each version of TapDeck. The newest version is always on the
 [releases page](https://github.com/athathin/TapDeck/releases/latest), and TapDeck installs it by itself (Settings › System).
 
+## 0.2.3 (22 Dec 2026)
+
+Fixed:
+- An update whose download stalls no longer keeps TapDeck from opening: after 30 seconds without any data it gives up, TapDeck starts
+  as it is, and the update is tried again later.
+
 ## 0.2.2 (19 Dec 2026)
 
 Fixed:
