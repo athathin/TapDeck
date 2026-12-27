@@ -196,7 +196,7 @@ internal sealed class MainWindow : Window
             folder.Click += (_, _) =>
             {
                 Directory.CreateDirectory(Backups.Folder);
-                Process.Start(new ProcessStartInfo("explorer.exe", $"\"{Backups.Folder}\"") { UseShellExecute = true });
+                DeckUpdates.FolderWindow.Open(Backups.Folder);
             };
             earlier.Items.Add(folder);
         };
