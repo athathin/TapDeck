@@ -3,10 +3,13 @@
 What changed in each version of TapDeck. The newest version is always on the
 [releases page](https://github.com/athathin/TapDeck/releases/latest), and TapDeck installs it by itself (Settings › System).
 
-## Next
+## 0.2.6 (27 Dec 2026)
 
 New:
 - Folders and "Show in folder" open in the program you use for folders, if that isn't File Explorer.
+
+Fixed:
+- A settings or data file that another program holds open for a moment no longer makes TapDeck start empty, and a damaged one is kept as a copy.
 
 ## 0.2.5 (24 Dec 2026)
 

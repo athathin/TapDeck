@@ -4,7 +4,7 @@ namespace TapDeck.Services;
 
 /// <summary>
 /// Doing what a button does, for any kind: from a phone (<see cref="Server"/>) and from "Try it on this PC" (the editor).
-/// Shell calls (starting programs, bringing windows to the front) run on the UI thread through <paramref name="ui"/>.
+/// Shell calls (starting programs, bringing windows to the front) run on the UI thread through its "ui".
 /// </summary>
 internal static class ButtonActions
 {

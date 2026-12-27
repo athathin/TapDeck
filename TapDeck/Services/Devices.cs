@@ -123,7 +123,7 @@ internal static class Devices
         if (_devices is not null) return _devices;
         try
         {
-            _devices = File.Exists(FilePath) ? JsonSerializer.Deserialize<List<Device>>(File.ReadAllText(FilePath)) : null;
+            _devices = File.Exists(FilePath) ? DeckUpdates.SafeFile.Load(FilePath, f => JsonSerializer.Deserialize<List<Device>>(File.ReadAllText(f))) : null;
         }
         catch (Exception ex) when (ex is IOException or JsonException or UnauthorizedAccessException)
         {

@@ -327,12 +327,11 @@ internal static class DeckStore
         if (_deck is not null) return _deck;
         try
         {
-            _deck = File.Exists(FilePath) ? JsonSerializer.Deserialize<Deck>(File.ReadAllText(FilePath)) : null;
+            _deck = File.Exists(FilePath) ? DeckUpdates.SafeFile.Load(FilePath, f => JsonSerializer.Deserialize<Deck>(File.ReadAllText(f))) : null;
         }
         catch (Exception ex) when (ex is IOException or JsonException or UnauthorizedAccessException)
         {
-            // a damaged file is kept aside instead of being overwritten
-            try { File.Copy(FilePath, FilePath + ".damaged", overwrite: true); } catch { }
+            // (a damaged file was kept aside by SafeFile)
             _deck = null;
         }
 
